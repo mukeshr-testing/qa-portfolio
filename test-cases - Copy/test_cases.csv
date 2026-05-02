@@ -1,0 +1,74 @@
+Test Case ID,Module,Test Scenario,Test Steps,Test Data,Expected Result,Actual Result,Status,Priority,Type
+TC_LOGIN_001,Login,Valid login with correct credentials,"1. Open application URL
+2. Enter valid username
+3. Enter valid password
+4. Click Login button",Username: testuser@gmail.com | Password: Test@1234,User is logged in successfully and redirected to dashboard,,Pass,High,Positive
+TC_LOGIN_002,Login,Login with incorrect password,"1. Open application URL
+2. Enter valid username
+3. Enter incorrect password
+4. Click Login button",Username: testuser@gmail.com | Password: wrongpass,Error message displayed: 'Invalid credentials',,Pass,High,Negative
+TC_LOGIN_003,Login,Login with empty username,"1. Open application URL
+2. Leave username field blank
+3. Enter valid password
+4. Click Login button",Username: (blank) | Password: Test@1234,Validation message: 'Username is required',,Pass,High,Negative
+TC_LOGIN_004,Login,Login with empty password,"1. Open application URL
+2. Enter valid username
+3. Leave password field blank
+4. Click Login button",Username: testuser@gmail.com | Password: (blank),Validation message: 'Password is required',,Pass,Medium,Negative
+TC_LOGIN_005,Login,Login with both fields empty,"1. Open application URL
+2. Leave both fields blank
+3. Click Login button",Username: (blank) | Password: (blank),Validation messages shown for both fields,,Pass,Medium,Negative
+TC_LOGIN_006,Login,Login with SQL injection in username,"1. Open application URL
+2. Enter SQL injection string in username
+3. Enter any password
+4. Click Login button","Username: ' OR '1'='1 | Password: anypass",Login fails — no unauthorized access granted,,Pass,High,Security
+TC_LOGIN_007,Login,Login with maximum character limit in username,"1. Open application URL
+2. Enter 256 characters in username field
+3. Enter valid password
+4. Click Login button",Username: 256-char string | Password: Test@1234,Field rejects input beyond max limit or shows validation error,,Pass,Medium,Boundary
+TC_LOGIN_008,Login,Forgot password link navigation,"1. Open application URL
+2. Click 'Forgot Password' link",N/A,User is redirected to password reset page,,Pass,Low,Functional
+TC_LOGIN_009,Login,Session timeout after inactivity,"1. Login successfully
+2. Leave application idle for 30 minutes
+3. Try to perform any action",N/A,User is logged out automatically and redirected to login page,,Pass,High,Functional
+TC_LOGIN_010,Login,Remember me functionality,"1. Open application URL
+2. Enter valid credentials
+3. Check 'Remember Me' checkbox
+4. Click Login
+5. Close browser and reopen",Username: testuser@gmail.com | Password: Test@1234,User is automatically logged in without re-entering credentials,,Pass,Low,Functional
+TC_LMS_001,LMS,SCORM course launch from LMS,"1. Login to LMS
+2. Navigate to course catalogue
+3. Click on SCORM course
+4. Click Launch",Course: SCORM 1.2 package,Course launches successfully in a new window without errors,,Pass,High,Functional
+TC_LMS_002,LMS,Course bookmarking on exit,"1. Launch SCORM course
+2. Complete 50% of course content
+3. Exit course
+4. Relaunch course",Course: SCORM 1.2 package,Course resumes from last visited slide/page,,Pass,High,Functional
+TC_LMS_003,LMS,Course completion status update,"1. Launch SCORM course
+2. Complete all slides
+3. Pass final assessment
+4. Return to LMS dashboard",Course: SCORM 1.2 | Pass score: 80%,Course status updated to 'Completed' in LMS,,Pass,High,Functional
+TC_LMS_004,LMS,xAPI statement sent to LRS on completion,"1. Launch xAPI course
+2. Complete the course
+3. Check LRS for statement",Course: xAPI / Tin Can package,LRS receives 'completed' statement with correct actor/verb/object,,Pass,High,Functional
+TC_LMS_005,LMS,Cross-browser course launch — Chrome,"1. Open LMS in Chrome
+2. Launch SCORM course",Browser: Chrome latest,Course launches and runs without errors,,Pass,High,Compatibility
+TC_LMS_006,LMS,Cross-browser course launch — Firefox,"1. Open LMS in Firefox
+2. Launch SCORM course",Browser: Firefox latest,Course launches and runs without errors,,Pass,High,Compatibility
+TC_LMS_007,LMS,Cross-browser course launch — Edge,"1. Open LMS in Edge
+2. Launch SCORM course",Browser: Edge latest,Course launches and runs without errors,,Pass,High,Compatibility
+TC_LMS_008,LMS,Assessment scoring validation,"1. Launch course
+2. Attempt assessment with 8/10 correct answers
+3. Submit assessment",Pass mark: 80% | Score: 80%,Score recorded as 80% and status set to 'Passed',,Pass,High,Functional
+TC_API_001,API,GET request returns 200 status,"1. Open Postman
+2. Set method to GET
+3. Enter endpoint URL
+4. Send request",Endpoint: GET /api/users,Response status: 200 OK with user list in JSON,,Pass,High,API
+TC_API_002,API,POST request creates new user,"1. Open Postman
+2. Set method to POST
+3. Enter endpoint and request body
+4. Send request","Endpoint: POST /api/users | Body: {name: 'Test User', email: 'test@test.com'}",Response status: 201 Created with new user ID in response body,,Pass,High,API
+TC_API_003,API,DELETE request removes record,"1. Open Postman
+2. Set method to DELETE
+3. Enter endpoint with user ID
+4. Send request",Endpoint: DELETE /api/users/1,Response status: 200 OK — record deleted successfully,,Pass,High,API

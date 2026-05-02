@@ -1,0 +1,31 @@
+Bug ID,Project,Module,Summary,Description,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,Environment,Browser,OS,Reported By,Reported Date,Status,Assigned To,Fixed Date,Attachments
+BUG_001,GPiLearn LMS,SCORM Player,Course does not resume from last visited slide after exit,"When a learner exits a SCORM course mid-way and relaunches it, the course starts from the beginning instead of resuming from the last visited slide. Bookmarking is not working as expected.","1. Login to LMS as learner
+2. Launch SCORM course 'Safety Induction 101'
+3. Navigate to slide 5 of 10
+4. Exit the course by closing the player window
+5. Relaunch the same course from LMS dashboard",Course resumes from slide 5 (last visited slide — bookmarking works),Course starts from slide 1 (beginning) — bookmarking not working,High,High,Staging,Chrome 120,Windows 10,Mukesh R,2024-11-15,Closed,Dev Team,2024-11-18,Screenshot_BUG001.png
+BUG_002,Amgen Healthcare,Patient Registration,Date of birth field accepts future dates,"The date of birth input field on the patient registration form accepts future dates without any validation error. A patient cannot have a future date of birth.","1. Navigate to Patient Registration page
+2. Click on Date of Birth field
+3. Enter a future date (e.g., 2030-01-01)
+4. Fill remaining mandatory fields
+5. Click Submit",Validation error displayed: 'Date of birth cannot be a future date',Registration is submitted successfully with future date — no validation error shown,High,High,Production,Firefox 119,Windows 11,Mukesh R,2024-10-22,Closed,Backend Dev,2024-10-25,Screenshot_BUG002.png
+BUG_003,NAWAH WBT,Assessment Module,Assessment score not updating to LMS after course completion,"After a learner completes the final assessment and exits the course, the score is not transmitted to the LMS. The course remains in 'In Progress' status instead of updating to 'Completed' with the score.","1. Login to LMS
+2. Launch NAWAH Safety Training course
+3. Navigate through all slides
+4. Complete the final assessment with score above 80%
+5. Exit the course
+6. Check course status in LMS dashboard",Course status updated to 'Completed' with score displayed in LMS,Course status remains 'In Progress' — score: 0% shown in LMS despite passing assessment,Critical,Critical,Staging,Chrome 120 / Edge 119,Windows 10,Mukesh R,2024-09-10,Closed,SCORM Dev,2024-09-12,Screenshot_BUG003.png + LRS_Log.txt
+BUG_004,GPiLearn LMS,User Management,Admin unable to bulk upload users via CSV when file exceeds 500 rows,"When the admin attempts to bulk upload users using a CSV file containing more than 500 rows, the upload fails with a generic error message. Files under 500 rows upload successfully.","1. Login as LMS Admin
+2. Navigate to User Management > Bulk Upload
+3. Prepare CSV file with 600 user records
+4. Click 'Upload CSV' and select the file
+5. Click 'Import'",All 600 users imported successfully with confirmation message,Error message displayed: 'Upload failed. Please try again.' — No users imported,Medium,High,Staging,Chrome 120,Windows 10,Mukesh R,2024-08-05,Closed,Backend Dev,2024-08-09,Screenshot_BUG004.png + test_users_600.csv
+BUG_005,Amgen Healthcare,Appointment Scheduling,Double booking allowed for same doctor at same time slot,"The system allows two patients to be booked with the same doctor at the same date and time slot simultaneously. No conflict validation exists at the booking stage.","1. Open two browser tabs
+2. In Tab 1: Book appointment with Dr. Smith on 2024-12-01 at 10:00 AM
+3. In Tab 2: Book appointment with different patient with same Dr. Smith on 2024-12-01 at 10:00 AM
+4. Submit both bookings simultaneously",Second booking should fail with error: 'This time slot is already booked',Both appointments confirmed successfully — double booking created for same doctor/time slot,Critical,Critical,Production,Chrome 120,Windows 10,Mukesh R,2024-11-30,Open,Backend Dev,,Screenshot_BUG005.png
+BUG_006,GPiLearn LMS,Course Player,Embedded video does not play on Safari browser,"The embedded video content within SCORM course modules does not autoplay or respond to play button clicks when the course is accessed via Safari browser. Works correctly on Chrome Firefox and Edge.","1. Open LMS in Safari browser (version 17)
+2. Login as learner
+3. Launch any course with embedded video content
+4. Navigate to a slide with video
+5. Click Play button on video",Video plays normally with audio and controls,Video remains static — no playback. Console error: 'MediaError: Format not supported',Medium,Medium,Staging,Safari 17,macOS Sonoma,Mukesh R,2024-10-18,Closed,Frontend Dev,2024-10-23,Screenshot_BUG006.png + Console_Log.txt
